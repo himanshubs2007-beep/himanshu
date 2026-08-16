@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Riya Herbal Beauty Care | Vinita Devi</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #fffaf7;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255,255,255,0.97);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            padding: 15px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 22px;
+            font-weight: 700;
+            color: #8d405e;
+        }
+
+        .logo img {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #b35c7b;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            padding: 150px 7% 80px;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(255,250,247,0.98),
+                    rgba(255,250,247,0.65)
+                ),
+                url("https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1600&q=80");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-text {
+            max-width: 650px;
+        }
+
+        .hero-text small {
+            color: #a34f70;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            line-height: 1.1;
+            margin: 18px 0;
+            color: #633346;
+        }
+
+        .hero h1 span {
+            color: #b35c7b;
+        }
+
+        .hero p {
+            font-size: 19px;
+            max-width: 580px;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: 30px;
+            background: #a94f70;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            margin-right: 10px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #7e3853;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #a94f70;
+            border: 2px solid #a94f70;
+        }
+
+        .btn-outline:hover {
+            color: white;
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 90px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title small {
+            color: #b35c7b;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .section-title h2 {
+            font-size: 42px;
+            color: #633346;
+            margin-top: 8px;
+        }
+
+        /* ABOUT */
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        .about-text h2 {
+            font-size: 40px;
+            color: #633346;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 18px;
+            color: #666;
+        }
+
+        /* SERVICES */
+        .services {
+            background: #fff2f5;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 35px 25px;
+            text-align: center;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .service-icon {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            color: #7d3e56;
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            color: #777;
+        }
+
+        /* GALLERY */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 18px;
+            transition: 0.3s;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.03);
+        }
+
+        /* BOOKING */
+        .booking {
+            background: #633346;
+            color: white;
+        }
+
+        .booking-container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .booking .section-title h2,
+        .booking .section-title small {
+            color: white;
+        }
+
+        form {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 18px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        textarea {
+            height: 120px;
+            resize: none;
+        }
+
+        form button {
+            width: 100%;
+            border: none;
+            padding: 15px;
+            border-radius: 30px;
+            background: #a94f70;
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        form button:hover {
+            background: #7e3853;
+        }
+
+        /* CONTACT */
+        .contact {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info h3 {
+            color: #633346;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .contact-item {
+            margin: 18px 0;
+            font-size: 17px;
+        }
+
+        .contact-item strong {
+            color: #8d405e;
+        }
+
+        .map {
+            border-radius: 20px;
+            overflow: hidden;
+            min-height: 300px;
+            background: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #777;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #2e1b23;
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        footer h3 {
+            color: #f1b5c9;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            color: #ddd;
+        }
+
+        /* WHATSAPP */
+        .whatsapp {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #25D366;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            text-decoration: none;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 999;
+        }
+
+        /* MOBILE */
+        @media(max-width: 850px) {
+
+            nav {
+                padding: 12px 5%;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .hero {
+                padding: 130px 7% 70px;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .about,
+            .contact {
+                grid-template-columns: 1fr;
+            }
+
+            .service-grid,
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 65px 6%;
+            }
+
+            .section-title h2 {
+                font-size: 34px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+
+    <div class="logo">
+
+        <!-- Put your logo file in the same folder as index.html -->
+        <!-- Rename your logo to logo.png -->
+
+        <img src="logo.png" alt="Riya Herbal Beauty Care Logo">
+
+        <span>Riya Herbal Beauty Care</span>
+
+    </div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#booking">Appointment</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+</nav>
+
+
+<!-- HERO -->
+<section class="hero" id="home">
+
+    <div class="hero-text">
+
+        <small>WELCOME TO</small>
+
+        <h1>
+            Riya Herbal<br>
+            <span>Beauty Care</span>
+        </h1>
+
+        <p>
+            Enhance your natural beauty with professional beauty
+            treatments, quality care and a relaxing experience.
+        </p>
+
+        <a href="#booking" class="btn">
+            Book Appointment
+        </a>
+
+        <a href="#services" class="btn btn-outline">
+            Explore Services
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+<section id="about">
+
+    <div class="section-title">
+
+        <small>ABOUT US</small>
+
+        <h2>Beauty With Care</h2>
+
+    </div>
+
+
+    <div class="about">
+
+        <div class="about-img">
+
+            <img
+                src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=900&q=80"
+                alt="Riya Herbal Beauty Care">
+
+        </div>
+
+
+        <div class="about-text">
+
+            <h2>Welcome to Riya Herbal Beauty Care</h2>
+
+            <p>
+                Riya Herbal Beauty Care is dedicated to providing
+                professional beauty and personal care services in a
+                comfortable and welcoming environment.
+            </p>
+
+            <p>
+                We focus on quality service, personal attention and
+                helping every customer feel confident and beautiful.
+            </p>
+
+            <p>
+                <strong>Owner:</strong> Vinita Devi
+            </p>
+
+            <p>
+                <strong>Location:</strong> Niradhanu, Malsisar
+            </p>
+
+            <a href="#booking" class="btn">
+                Book Your Visit
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SERVICES -->
+<section class="services" id="services">
+
+    <div class="section-title">
+
+        <small>OUR SERVICES</small>
+
+        <h2>What We Offer</h2>
+
+    </div>
+
+
+    <div class="service-grid">
+
+        <div class="service-card">
+
+            <div class="service-icon">💇‍♀️</div>
+
+            <h3>Hair Care</h3>
+
+            <p>
+                Hair styling, hair care and professional beauty treatments.
+            </p>
+
+        </div>
+
+
+        <div class="service-card">
+
+            <div class="service-icon">💆‍♀️</div>
+
+            <h3>Facial & Skin Care</h3>
+
+            <p>
+                Relaxing facial and skin-care treatments for a fresh look.
+            </p>
+
+        </div>
+
+
+        <div class="service-card">
+
+            <div class="service-icon">💅</div>
+
+            <h3>Manicure & Pedicure</h3>
+
+            <p>
+                Professional nail, hand and foot care services.
+            </p>
+
+        </div>
+
+
+        <div class="service-card">
+
+            <div class="service-icon">💄</div>
+
+            <h3>Makeup</h3>
+
+            <p>
+                Beautiful makeup services for special occasions and events.
+            </p>
+
+        </div>
+
+
+        <div class="service-card">
+
+            <div class="service-icon">👰</div>
+
+            <h3>Bridal Services</h3>
+
+            <p>
+                Special bridal beauty packages and personalized care.
+            </p>
+
+        </div>
+
+
+        <div class="service-card">
+
+            <div class="service-icon">✨</div>
+
+            <h3>Beauty Care</h3>
+
+            <p>
+                Personalized beauty treatments designed around your needs.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- GALLERY -->
+<section id="gallery">
+
+    <div class="section-title">
+
+        <small>OUR GALLERY</small>
+
+        <h2>Beauty & Style</h2>
+
+    </div>
+
+
+    <div class="gallery-grid">
+
+        <img
+            src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=80"
+            alt="Beauty Salon">
+
+        <img
+            src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=900&q=80"
+            alt="Beauty Service">
+
+        <img
+            src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=900&q=80"
+            alt="Beauty Makeup">
+
+        <img
+            src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=900&q=80"
+            alt="Beauty Care">
+
+        <img
+            src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80"
+            alt="Hair Care">
+
+        <img
+            src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=900&q=80"
+            alt="Salon">
+
+    </div>
+
+</section>
+
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+
+    <div class="section-title">
+
+        <small>APPOINTMENT</small>
+
+        <h2>Book Your Appointment</h2>
+
+    </div>
+
+
+    <div class="booking-container">
+
+        <form id="bookingForm">
+
+            <div class="form-row">
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Your Name"
+                    required>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="Your Phone Number"
+                    required>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <input
+                    type="date"
+                    id="date"
+                    required>
+
+
+                <select id="service" required>
+
+                    <option value="">
+                        Select Service
+                    </option>
+
+                    <option>Hair Care</option>
+
+                    <option>Facial & Skin Care</option>
+
+                    <option>Manicure & Pedicure</option>
+
+                    <option>Makeup</option>
+
+                    <option>Bridal Services</option>
+
+                    <option>Beauty Care</option>
+
+                    <option>Other</option>
+
+                </select>
+
+            </div>
+
+
+            <textarea
+                id="message"
+                placeholder="Any additional message">
+            </textarea>
+
+
+            <button type="submit">
+                Book Appointment on WhatsApp
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+<section id="contact">
+
+    <div class="section-title">
+
+        <small>GET IN TOUCH</small>
+
+        <h2>Contact Us</h2>
+
+    </div>
+
+
+    <div class="contact">
+
+        <div class="contact-info">
+
+            <h3>Riya Herbal Beauty Care</h3>
+
+
+            <div class="contact-item">
+
+                👩‍💼
+
+                <strong>Owner:</strong>
+
+                <span>Vinita Devi</span>
+
+            </div>
+
+
+            <div class="contact-item">
+
+                📞
+
+                <strong>Mobile:</strong>
+
+                <a
+                    href="tel:8741833898"
+                    style="color:#333; text-decoration:none;">
+
+                    8741833898
+
+                </a>
+
+            </div>
+
+
+            <div class="contact-item">
+
+                💬
+
+                <strong>WhatsApp:</strong>
+
+                <a
+                    href="https://wa.me/918741833898"
+                    target="_blank"
+                    style="color:#333; text-decoration:none;">
+
+                    8741833898
+
+                </a>
+
+            </div>
+
+
+            <div class="contact-item">
+
+                📍
+
+                <strong>Address:</strong>
+
+                <span>
+                    Niradhanu, Malsisar
+                </span>
+
+            </div>
+
+
+            <a href="#booking" class="btn">
+                Make an Appointment
+            </a>
+
+        </div>
+
+
+        <div class="map">
+
+            <div>
+
+                <h3>📍 Our Location</h3>
+
+                <p>
+                    Niradhanu, Malsisar
+                </p>
+
+                <br>
+
+                <a
+                    href="https://www.google.com/maps/search/?api=1&query=Niradhanu+Malsisar"
+                    target="_blank"
+                    class="btn">
+
+                    Open Google Maps
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <h3>Riya Herbal Beauty Care</h3>
+
+    <p>
+        Professional Beauty • Care • Style
+    </p>
+
+    <p>
+        Owner: Vinita Devi
+    </p>
+
+    <p>
+        📍 Niradhanu, Malsisar
+    </p>
+
+    <p>
+        📞 8741833898
+    </p>
+
+    <br>
+
+    <p>
+        © 2026 Riya Herbal Beauty Care. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<!-- WHATSAPP FLOATING BUTTON -->
+<a
+    class="whatsapp"
+    href="https://wa.me/918741833898"
+    target="_blank"
+    title="Chat with Vinita Devi on WhatsApp">
+
+    💬
+
+</a>
+
+
+<!-- JAVASCRIPT -->
+<script>
+
+document
+    .getElementById("bookingForm")
+    .addEventListener("submit", function(e) {
+
+        e.preventDefault();
+
+
+        const name =
+            document.getElementById("name").value;
+
+
+        const phone =
+            document.getElementById("phone").value;
+
+
+        const date =
+            document.getElementById("date").value;
+
+
+        const service =
+            document.getElementById("service").value;
+
+
+        const message =
+            document.getElementById("message").value;
+
+
+        /*
+            Riya Herbal Beauty Care
+            WhatsApp Number:
+            8741833898
+        */
+
+        const whatsappNumber =
+            "918741833898";
+
+
+        const text =
+
+            "Hello Vinita Devi!%0A%0A" +
+
+            "*Riya Herbal Beauty Care - Appointment Request*%0A%0A" +
+
+            "Name: " +
+            encodeURIComponent(name) +
+            "%0A" +
+
+            "Phone: " +
+            encodeURIComponent(phone) +
+            "%0A" +
+
+            "Appointment Date: " +
+            encodeURIComponent(date) +
+            "%0A" +
+
+            "Service: " +
+            encodeURIComponent(service) +
+            "%0A" +
+
+            "Message: " +
+            encodeURIComponent(message);
+
+
+        window.open(
+
+            "https://wa.me/" +
+            whatsappNumber +
+            "?text=" +
+            text,
+
+            "_blank"
+
+        );
+
+    });
+
+</script>
+
+</body>
+</html>
